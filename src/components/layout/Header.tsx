@@ -1,0 +1,45 @@
+import Link from "next/link";
+import Logo from "@/components/layout/Logo";
+import MobileMenu from "@/components/layout/MobileMenu";
+import Button from "@/components/ui/Button";
+import { bookHref, nav } from "@/data/site";
+
+// Floats over the top of each page. Links inline on desktop,
+// a Book button plus menu button on phones.
+export default function Header() {
+  return (
+    <header className="absolute inset-x-0 top-0 z-30 text-gold-deep">
+      <nav
+        aria-label="Main"
+        className="relative mx-auto flex max-w-site items-center justify-between gap-4 px-5 py-4 md:px-8 md:py-7"
+      >
+        <Logo />
+
+        <ul className="hidden items-center gap-7 md:flex">
+          {nav.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className="py-2.5 text-body no-underline hover:text-gold-deep"
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Button href={bookHref} size="small">
+              Book now
+            </Button>
+          </li>
+        </ul>
+
+        <div className="flex items-center gap-2.5 md:hidden">
+          <Button href={bookHref} size="small">
+            Book
+          </Button>
+          <MobileMenu />
+        </div>
+      </nav>
+    </header>
+  );
+}
