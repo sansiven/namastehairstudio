@@ -1,5 +1,4 @@
 import AboutIntro from "@/components/home/AboutIntro";
-import ColourFeature from "@/components/home/ColourFeature";
 import GalleryPreview from "@/components/home/GalleryPreview";
 import Hero from "@/components/home/Hero";
 import ServicesPreview from "@/components/home/ServicesPreview";
@@ -15,6 +14,14 @@ const structuredData = {
   url: site.url,
   slogan: site.tagline,
   image: `${site.url}/namaste-logo.jpeg`,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "1471 Leestown Rd",
+    addressLocality: "Lexington",
+    addressRegion: "KY",
+    postalCode: "40511",
+    addressCountry: "US",
+  },
 };
 
 export default function HomePage() {
@@ -32,9 +39,6 @@ export default function HomePage() {
       <AboutIntro />
       <Wave from="cream" to="ivory" curve={2} />
       <ServicesPreview />
-      <Wave from="ivory" to="ink" curve={3} />
-      <ColourFeature />
-      <Wave from="ink" to="ivory" curve={4} />
       <GalleryPreview />
       <Wave from="ivory" to="champagne" curve={1} />
       <BookingBanner />

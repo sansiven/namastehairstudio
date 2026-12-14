@@ -13,7 +13,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     name: "[STYLIST NAME]",
-    role: "Colour specialist",
+    role: "Stylist",
     bio: "A short bio goes here: training, specialities and what they love most about their work.",
   },
   {
@@ -33,7 +33,7 @@ export const values = [
     text: "Precise technique, quality products and no rushing, from the first greeting to the final finish.",
   },
   {
-    title: "A calm space",
-    text: "A quiet, welcoming studio where you can switch off for a while.",
+    title: "Welcoming to all",
+    text: "Everyone is treated equally here. Come as you are, and leave feeling like the best version of yourself.",
   },
 ];

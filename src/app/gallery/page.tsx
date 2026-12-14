@@ -7,7 +7,7 @@ import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "Recent cuts, colour and skin work from the studio.",
+  description: "Recent cuts and skin work from the studio.",
 };
 
 export default function GalleryPage() {

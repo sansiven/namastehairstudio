@@ -12,7 +12,7 @@ export default function ServicesPreview() {
         <SectionHeading
           script="What we do"
           title="Services made around you"
-          intro="From a simple trim to a full colour transformation, every service starts with listening."
+          intro="From a simple trim to a full skin refresh, every service starts with listening."
           align="center"
           className="mb-10 md:mb-14"
         />
@@ -25,7 +25,7 @@ export default function ServicesPreview() {
               key={service.title}
               className={index < 3 ? "lg:col-span-2" : "lg:col-span-3"}
             >
-              <ServiceCard service={service} />
+              <ServiceCard service={service} delay={(index % 3) * 100} />
             </li>
           ))}
         </ul>

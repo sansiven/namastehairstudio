@@ -7,8 +7,8 @@ import SectionHeading from "@/components/ui/SectionHeading";
 
 const highlights = [
   "Personal consultation",
-  "Premium products",
-  "Relaxed atmosphere",
+  "Fair, honest prices",
+  "Everyone welcome",
 ];
 
 export default function AboutIntro() {
@@ -31,12 +31,13 @@ export default function AboutIntro() {
           />
           <p className="mb-4">
             Namaste is how we greet you, and it sets the tone for everything we
-            do. Our studio is a quiet pause in your day, where skilled hands
-            and honest conversation turn into a look that feels like you.
+            do. Our studio is a quiet pause in your day, where skilled hands and
+            honest conversation turn into a look that feels like you.
           </p>
           <p className="mb-6">
-            [YOUR STORY: years of experience, the stylists, what makes the
-            studio different.]
+            Our stylists are trained in cosmetology and bring two years of
+            hands-on experience. We keep our prices low and competitive, and our
+            service warm, because everyone is welcome here, equally.
           </p>
           <ul className="mb-8 flex flex-wrap gap-2.5">
             {highlights.map((text) => (

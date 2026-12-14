@@ -6,7 +6,7 @@ export default function Blob({ className = "" }: { className?: string }) {
     <svg
       aria-hidden="true"
       viewBox="0 0 600 600"
-      className={`pointer-events-none absolute ${className}`}
+      className={`pointer-events-none absolute animate-float ${className}`}
     >
       <path
         d="M421,92 C520,150 580,260 540,360 C500,460 380,560 270,530 C160,500 80,400 90,290 C100,180 200,60 310,50 C350,46 390,70 421,92Z"

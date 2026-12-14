@@ -31,7 +31,9 @@ export default function Button({
 }: Props) {
   const classes = [
     "inline-flex items-center justify-center rounded-full border-2",
-    "font-medium no-underline transition-colors",
+    "font-medium no-underline transition-all duration-300 ease-soft",
+    "hover:-translate-y-0.5 hover:shadow-lg hover:shadow-gold/30",
+    "active:translate-y-0 active:scale-[0.98]",
     looks[look],
     sizes[size],
     className,
@@ -40,7 +42,12 @@ export default function Button({
   const isExternal = href.startsWith("http");
   if (isExternal) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={classes}
+      >
         {children}
       </a>
     );

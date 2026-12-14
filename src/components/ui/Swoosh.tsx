@@ -1,4 +1,4 @@
-// The small gold underline stroke used under the main heading.
+// It draws itself in once, shortly after the page loads.
 
 export default function Swoosh({ className = "" }: { className?: string }) {
   return (
@@ -9,6 +9,9 @@ export default function Swoosh({ className = "" }: { className?: string }) {
         stroke="currentColor"
         strokeWidth="3"
         strokeLinecap="round"
+        pathLength={1}
+        strokeDasharray={1}
+        className="animate-draw"
       />
     </svg>
   );

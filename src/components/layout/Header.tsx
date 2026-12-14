@@ -20,7 +20,7 @@ export default function Header() {
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="py-2.5 text-body no-underline hover:text-gold-deep"
+                className="relative py-2.5 text-body no-underline transition-colors duration-300 hover:text-gold-deep after:absolute after:inset-x-0 after:bottom-1.5 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-500 after:ease-soft hover:after:scale-x-100 focus-visible:after:scale-x-100"
               >
                 {item.label}
               </Link>

@@ -37,10 +37,13 @@ export default function MobileMenu() {
       {isOpen && (
         <ul
           id="mobile-menu"
-          className="absolute inset-x-5 top-full rounded-[28px_28px_28px_70px] border border-gold-pale bg-paper px-6 pb-5 pt-3 shadow-xl"
+          className="absolute inset-x-5 top-full origin-top animate-menu-in rounded-[28px_28px_28px_70px] border border-gold-pale bg-paper px-6 pb-5 pt-3 shadow-xl"
         >
           {nav.map((item) => (
-            <li key={item.href} className="border-b border-sand-200 last:border-0">
+            <li
+              key={item.href}
+              className="border-b border-sand-200 last:border-0"
+            >
               <Link
                 href={item.href}
                 onClick={() => setIsOpen(false)}

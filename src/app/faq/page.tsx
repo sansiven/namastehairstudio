@@ -6,7 +6,7 @@ import Wave from "@/components/ui/Wave";
 
 export const metadata: Metadata = {
   title: "FAQ",
-  description: "Answers about booking, cancellations, colour and more.",
+  description: "Answers about booking, cancellations, payments and more.",
 };
 
 export default function FaqPage() {
