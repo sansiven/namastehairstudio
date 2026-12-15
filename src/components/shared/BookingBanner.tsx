@@ -3,7 +3,7 @@ import Container from "@/components/ui/Container";
 import FlowingLines from "@/components/ui/FlowingLines";
 import Wave from "@/components/ui/Wave";
 import Reveal from "@/components/ui/Reveal";
-import { bookHref, callHref, site } from "@/data/site";
+import { getSiteSettings } from "@/sanity/queries";
 
 // The gold call-to-action band, reused at the bottom of several pages.
 // It brings its own wave back to the page colour, so pages only need to
@@ -13,12 +13,14 @@ export default function BookingBanner() {
   return (
     <>
       <BookingBannerBand />
-      <Wave from="gold" to="ivory" curve={2} />
+      <Wave from="gold" to="ink" curve={2} />
     </>
   );
 }
 
-function BookingBannerBand() {
+async function BookingBannerBand() {
+  const { bookHref, callHref, phone } = await getSiteSettings();
+
   return (
     <section
       id="book"
@@ -41,7 +43,7 @@ function BookingBannerBand() {
               Request a time
             </Button>
             <Button href={callHref} look="outlineDark">
-              Call {site.phone}
+              Call {phone}
             </Button>
           </div>
         </Reveal>

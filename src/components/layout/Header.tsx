@@ -2,11 +2,14 @@ import Link from "next/link";
 import Logo from "@/components/layout/Logo";
 import MobileMenu from "@/components/layout/MobileMenu";
 import Button from "@/components/ui/Button";
-import { bookHref, nav } from "@/data/site";
+import { nav } from "@/data/site";
+import { getSiteSettings } from "@/sanity/queries";
 
 // Floats over the top of each page. Links inline on desktop,
 // a Book button plus menu button on phones.
-export default function Header() {
+export default async function Header() {
+  const { bookHref } = await getSiteSettings();
+
   return (
     <header className="absolute inset-x-0 top-0 z-30 text-gold-deep">
       <nav

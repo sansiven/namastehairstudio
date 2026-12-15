@@ -1,9 +1,11 @@
 import PriceGroup from "@/components/services/PriceGroup";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
-import { serviceGroups } from "@/data/services";
+import { getServiceGroups } from "@/sanity/queries";
 
-export default function PriceList() {
+export default async function PriceList() {
+  const serviceGroups = await getServiceGroups();
+
   return (
     <Section className="pt-0 md:pt-0">
       <Container className="grid gap-6 md:grid-cols-2 md:gap-8">

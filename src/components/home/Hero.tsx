@@ -4,9 +4,11 @@ import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import FlowingLines from "@/components/ui/FlowingLines";
 import Swoosh from "@/components/ui/Swoosh";
-import { bookHref } from "@/data/site";
+import { getSiteSettings } from "@/sanity/queries";
 
-export default function Hero() {
+export default async function Hero() {
+  const { bookHref } = await getSiteSettings();
+
   return (
     <section className="relative overflow-hidden bg-ivory pb-24 pt-28 md:pb-36 md:pt-36">
       <Blob className="-right-36 -top-24 h-[460px] w-[460px] md:-right-32 md:-top-28 md:h-[780px] md:w-[780px]" />

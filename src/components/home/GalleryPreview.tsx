@@ -3,10 +3,13 @@ import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { galleryPreview } from "@/data/gallery";
-import { site } from "@/data/site";
+import { getGalleryItems, getSiteSettings } from "@/sanity/queries";
 
-export default function GalleryPreview() {
+export default async function GalleryPreview() {
+  // The home page shows the first four photos.
+  const items = (await getGalleryItems()).slice(0, 4);
+  const { socials } = await getSiteSettings();
+
   return (
     <Section className="pt-4 md:pt-5">
       <Container>
@@ -18,7 +21,7 @@ export default function GalleryPreview() {
         />
 
         <ul className="grid grid-cols-2 gap-3.5 md:grid-cols-4 md:gap-6">
-          {galleryPreview.map((item, index) => (
+          {items.map((item, index) => (
             <li key={item.label}>
               <GalleryTile item={item} position={index} />
             </li>
@@ -26,7 +29,7 @@ export default function GalleryPreview() {
         </ul>
 
         <p className="mt-6 text-center text-sm text-gold-text">
-          Follow along on Instagram, Facebook and TikTok: {site.socials}
+          Follow along on Instagram, Facebook and TikTok: {socials}
         </p>
         <div className="mt-6 text-center">
           <Button href="/gallery" look="outline">

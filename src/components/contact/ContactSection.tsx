@@ -3,14 +3,17 @@ import ContactDetails from "@/components/shared/ContactDetails";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { getServiceOptions } from "@/sanity/queries";
 
 // Details on the left, appointment form on the right.
 // `level` lets the Contact page use h1 and the home page use h2.
-export default function ContactSection({
+export default async function ContactSection({
   level = "h2",
 }: {
   level?: "h1" | "h2";
 }) {
+  const serviceOptions = await getServiceOptions();
+
   return (
     <Section id="contact">
       <Container className="flex flex-col gap-10 md:flex-row md:gap-16">
@@ -28,7 +31,7 @@ export default function ContactSection({
           <h3 className="mb-5 font-display text-[26px] font-semibold text-ink md:text-3xl">
             Request an appointment
           </h3>
-          <AppointmentForm />
+          <AppointmentForm serviceOptions={serviceOptions} />
         </div>
       </Container>
     </Section>

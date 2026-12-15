@@ -3,6 +3,7 @@ export type GalleryCategory = "Cuts" | "Colour" | "Skin" | "Studio";
 export type GalleryItem = {
   label: string;
   category: GalleryCategory;
+  imageUrl?: string | null; // set when the photo comes from Sanity
 };
 
 export const galleryCategories: GalleryCategory[] = ["Cuts", "Skin", "Studio"];

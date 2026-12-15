@@ -4,8 +4,6 @@ import "@fontsource/cormorant-garamond/600.css";
 import "@fontsource/great-vibes/400.css";
 import "@fontsource-variable/jost";
 import "./globals.css";
-import Footer from "@/components/layout/Footer";
-import Header from "@/components/layout/Header";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -34,12 +32,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className="relative flex min-h-screen flex-col overflow-x-hidden">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-      </body>
+    <html lang="en" data-scroll-behavior="smooth">
+      <body>{children}</body>
     </html>
   );
 }

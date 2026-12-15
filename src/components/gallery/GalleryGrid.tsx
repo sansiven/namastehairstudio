@@ -7,19 +7,21 @@ import CategoryFilter, {
 import GalleryTile from "@/components/shared/GalleryTile";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
-import { galleryCategories, galleryItems } from "@/data/gallery";
-
-const choices: CategoryChoice[] = ["All", ...galleryCategories];
+import type { GalleryItem } from "@/data/gallery";
 
 // The full gallery with a category filter. Client component because the
 // filter remembers which category is selected.
-export default function GalleryGrid() {
+export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
   const [selected, setSelected] = useState<CategoryChoice>("All");
+
+  // Only offer categories that have at least one photo.
+  const categories = [...new Set(items.map((item) => item.category))];
+  const choices: CategoryChoice[] = ["All", ...categories];
 
   const visibleItems =
     selected === "All"
-      ? galleryItems
-      : galleryItems.filter((item) => item.category === selected);
+      ? items
+      : items.filter((item) => item.category === selected);
 
   return (
     <Section className="pt-0 md:pt-0">

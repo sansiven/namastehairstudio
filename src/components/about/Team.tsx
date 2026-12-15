@@ -2,9 +2,10 @@ import TeamCard from "@/components/about/TeamCard";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { teamMembers } from "@/data/team";
+import { getTeamMembers } from "@/sanity/queries";
 
-export default function Team() {
+export default async function Team() {
+  const teamMembers = await getTeamMembers();
   return (
     <Section tone="cream">
       <Container>

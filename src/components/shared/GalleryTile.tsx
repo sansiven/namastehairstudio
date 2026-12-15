@@ -1,3 +1,4 @@
+import Image from "next/image";
 import PhotoSlot from "@/components/ui/PhotoSlot";
 import Reveal from "@/components/ui/Reveal";
 import type { GalleryItem } from "@/data/gallery";
@@ -15,16 +16,34 @@ export default function GalleryTile({
 }) {
   const shape = shapes[position % shapes.length];
   const tone = tones[position % tones.length];
+
   // Tiles in the same row appear one after another (0, 100, 200, 300 ms).
   const delay = (position % 4) * 100;
 
+  const motion =
+    "transition-all duration-700 ease-soft hover:-translate-y-1 hover:scale-[1.03] hover:shadow-xl hover:shadow-gold/25";
+
   return (
     <Reveal delay={delay}>
-      <PhotoSlot
-        label={item.label}
-        tone={tone}
-        className={`aspect-[3/4] transition-all duration-700 ease-soft hover:-translate-y-1 hover:scale-[1.03] hover:shadow-xl hover:shadow-gold/25 ${shape}`}
-      />
+      {item.imageUrl ? (
+        <div
+          className={`relative aspect-[3/4] overflow-hidden ${motion} ${shape}`}
+        >
+          <Image
+            src={`${item.imageUrl}?w=600&h=800&fit=crop&auto=format`}
+            alt={item.label}
+            fill
+            sizes="(min-width: 768px) 25vw, 50vw"
+            className="object-cover"
+          />
+        </div>
+      ) : (
+        <PhotoSlot
+          label={item.label}
+          tone={tone}
+          className={`aspect-[3/4] ${motion} ${shape}`}
+        />
+      )}
     </Reveal>
   );
 }

@@ -2,9 +2,12 @@
 
 import FormField from "@/components/contact/FormField";
 import { useContactForm } from "@/components/contact/useContactForm";
-import { serviceOptions } from "@/data/services";
 
-export default function AppointmentForm() {
+export default function AppointmentForm({
+  serviceOptions,
+}: {
+  serviceOptions: string[];
+}) {
   const { status, submit } = useContactForm();
   const isSending = status.state === "sending";
 
@@ -35,7 +38,11 @@ export default function AppointmentForm() {
       </FormField>
 
       <FormField id="appointment-service" label="Service">
-        <select id="appointment-service" name="service" className="form-control">
+        <select
+          id="appointment-service"
+          name="service"
+          className="form-control"
+        >
           {serviceOptions.map((option) => (
             <option key={option}>{option}</option>
           ))}

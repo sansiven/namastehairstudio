@@ -1,9 +1,9 @@
 import FaqItem from "@/components/faq/FaqItem";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
-import { faqs } from "@/data/faqs";
+import { type Faq } from "@/data/faqs";
 
-export default function FaqList() {
+export default function FaqList({ faqs }: { faqs: Faq[] }) {
   return (
     <Section className="pt-0 md:pt-0">
       <Container className="max-w-3xl">

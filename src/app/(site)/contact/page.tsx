@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ContactSection from "@/components/contact/ContactSection";
+import Wave from "@/components/ui/Wave";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -8,8 +9,11 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="pt-24 md:pt-32">
-      <ContactSection level="h1" />
-    </div>
+    <>
+      <div className="pt-24 md:pt-32">
+        <ContactSection level="h1" />
+      </div>
+      <Wave from="ivory" to="ink" curve={3} />
+    </>
   );
 }

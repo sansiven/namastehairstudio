@@ -3,9 +3,10 @@ import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { featuredServices } from "@/data/services";
+import { getFeaturedServices } from "@/sanity/queries";
 
-export default function ServicesPreview() {
+export default async function ServicesPreview() {
+  const featuredServices = await getFeaturedServices();
   return (
     <Section className="pt-5 md:pt-8">
       <Container>

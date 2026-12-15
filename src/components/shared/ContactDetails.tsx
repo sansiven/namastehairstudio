@@ -1,18 +1,19 @@
 import PhotoSlot from "@/components/ui/PhotoSlot";
-import { openingHours, site } from "@/data/site";
+import { getSiteSettings } from "@/sanity/queries";
 
-// Address, phone, opening hours and a map placeholder.
-export default function ContactDetails() {
+export default async function ContactDetails() {
+  const { openingHours, address, phone } = await getSiteSettings();
+
   return (
     <div>
       <dl className="mb-6 flex flex-col gap-5">
         <div>
           <dt className="font-medium text-ink">Visit</dt>
-          <dd>{site.address}</dd>
+          <dd>{address}</dd>
         </div>
         <div>
           <dt className="font-medium text-ink">Call or message</dt>
-          <dd>{site.phone}</dd>
+          <dd>{phone}</dd>
         </div>
         <div>
           <dt className="font-medium text-ink">Hours</dt>
