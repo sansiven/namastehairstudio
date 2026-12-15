@@ -14,6 +14,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ message: "Missing type" }, { status: 400 });
   }
 
-  revalidateTag(_type, "max");
+  revalidateTag(_type, { expire: 0 });
   return NextResponse.json({ revalidated: _type });
 }
