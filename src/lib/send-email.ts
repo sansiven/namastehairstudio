@@ -15,6 +15,11 @@ function buildEmailText(request: ContactRequest): string {
   ].join("\n");
 }
 
+// True for "name@example.com"; false for phone numbers.
+function looksLikeEmail(value: string): boolean {
+  return /^\S+@\S+\.\S+$/.test(value);
+}
+
 export async function sendAppointmentEmail(
   request: ContactRequest,
 ): Promise<SendResult> {
@@ -35,8 +40,14 @@ export async function sendAppointmentEmail(
       to,
       subject: `New appointment request from ${request.name}`,
       text: buildEmailText(request),
+      ...(looksLikeEmail(request.contact) && { reply_to: request.contact }),
     }),
   });
 
-  return response.ok ? "sent" : "failed";
+  if (!response.ok) {
+    // Shows in the server log (and Vercel logs) so a failure can be diagnosed.
+    console.error("Resend failed:", response.status, await response.text());
+    return "failed";
+  }
+  return "sent";
 }
